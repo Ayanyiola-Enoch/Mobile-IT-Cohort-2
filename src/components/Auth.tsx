@@ -1,4 +1,4 @@
-import { Button, Icon, Input } from "@rneui/themed";
+import { Button, Input } from "@rneui/themed";
 import React, { useState } from "react";
 import { Alert, StyleSheet, View } from "react-native";
 import { supabase } from "../lib/supabase";
@@ -32,11 +32,11 @@ export default function Auth() {
   }
 
   return (
-    <View style={styles.container}>
+    <View>
       <View style={[styles.verticallySpaced, styles.mt20]}>
         <Input
           label="Email"
-          leftIcon={<Icon name="envelope" type="font-awesome" />}
+          leftIcon={{ type: "font-awesome", name: "envelope" } as any}
           onChangeText={(text) => setEmail(text)}
           value={email}
           placeholder="email@address.com"
@@ -46,7 +46,7 @@ export default function Auth() {
       <View style={styles.verticallySpaced}>
         <Input
           label="Password"
-          leftIcon={<Icon name="lock" type="font-awesome" />}
+          leftIcon={{ type: "font-awesome", name: "lock" } as any}
           onChangeText={(text) => setPassword(text)}
           value={password}
           secureTextEntry={true}
