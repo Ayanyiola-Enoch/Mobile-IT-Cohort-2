@@ -11,7 +11,7 @@ interface Props {
 
 export default function Avatar({ url, size = 150, onUpload }: Props) {
   const [uploading, setUploading] = useState(false);
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(url);
   const avatarSize = { height: size, width: size };
 
   async function uploadAvatar() {
