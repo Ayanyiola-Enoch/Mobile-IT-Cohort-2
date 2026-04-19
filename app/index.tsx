@@ -5,14 +5,14 @@ export default function Index() {
     <ScrollView style={styles.page}>
       <View style={styles.redBox1}></View>
       <View style={styles.redBox}></View>
+      {/* <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
       <View style={styles.redBox}></View>
-      <View style={styles.redBox}></View>
-      <View style={styles.redBox}></View>
+      <View style={styles.redBox}></View> */}
     </ScrollView>
   );
 }
