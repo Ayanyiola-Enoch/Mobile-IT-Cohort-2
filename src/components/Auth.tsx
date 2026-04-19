@@ -1,6 +1,7 @@
 import { Button, Input } from "@rneui/themed";
 import React, { useState } from "react";
-import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { supabase } from "../lib/supabase";
 
 export default function Auth() {
@@ -16,7 +17,13 @@ export default function Auth() {
       password: password,
     });
 
-    if (error) Alert.alert(error.message);
+    if (error) {
+      Toast.show({
+        type: "error",
+        text1: "Sign in failed",
+        text2: error.message,
+      });
+    }
     setLoading(false);
   }
 
@@ -29,7 +36,19 @@ export default function Auth() {
       password: password,
     });
 
-    if (error) Alert.alert(error.message);
+    if (error) {
+      Toast.show({
+        type: "error",
+        text1: "Sign up failed",
+        text2: error.message,
+      });
+    } else {
+      Toast.show({
+        type: "success",
+        text1: "Account created",
+        text2: "Check your email for confirmation.",
+      });
+    }
     setLoading(false);
   }
 

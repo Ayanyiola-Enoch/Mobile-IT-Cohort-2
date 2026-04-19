@@ -1,6 +1,7 @@
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
-import { Alert, Button, Image, StyleSheet, View } from "react-native";
+import { Button, Image, StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { supabase } from "../lib/supabase";
 
 interface Props {
@@ -27,12 +28,14 @@ export default function Avatar({ url, size = 150, onUpload }: Props) {
       });
 
       if (result.canceled || !result.assets || result.assets.length === 0) {
-        console.log("User cancelled image picker.");
+        Toast.show({
+          type: "info",
+          text1: "Upload canceled",
+        });
         return;
       }
 
       const image = result.assets[0];
-      console.log("Got image", image);
 
       if (!image.uri) {
         throw new Error("No image uri!"); // Realistically, this should never happen, but just in case...
@@ -54,10 +57,18 @@ export default function Avatar({ url, size = 150, onUpload }: Props) {
         throw uploadError;
       }
 
+      Toast.show({
+        type: "success",
+        text1: "Avatar uploaded",
+      });
       onUpload(data.path);
     } catch (error) {
       if (error instanceof Error) {
-        Alert.alert(error.message);
+        Toast.show({
+          type: "error",
+          text1: "Avatar upload failed",
+          text2: error.message,
+        });
       } else {
         throw error;
       }

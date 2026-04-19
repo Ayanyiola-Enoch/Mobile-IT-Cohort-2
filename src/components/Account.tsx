@@ -1,6 +1,7 @@
 import { Button, Input } from "@rneui/themed";
 import { useEffect, useState } from "react";
-import { Alert, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { supabase } from "../lib/supabase";
 import Avatar from "./Avatar";
 
@@ -40,7 +41,11 @@ export default function Account({
       }
     } catch (error) {
       if (error instanceof Error) {
-        Alert.alert(error.message);
+        Toast.show({
+          type: "error",
+          text1: "Profile load failed",
+          text2: error.message,
+        });
       }
     } finally {
       setLoading(false);
@@ -74,7 +79,11 @@ export default function Account({
       }
     } catch (error) {
       if (error instanceof Error) {
-        Alert.alert(error.message);
+        Toast.show({
+          type: "error",
+          text1: "Profile update failed",
+          text2: error.message,
+        });
       }
     } finally {
       setLoading(false);
