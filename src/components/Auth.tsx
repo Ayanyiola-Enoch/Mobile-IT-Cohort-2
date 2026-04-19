@@ -1,6 +1,6 @@
 import { Button, Input } from "@rneui/themed";
 import React, { useState } from "react";
-import { Alert, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Alert, StyleSheet, Text, View } from "react-native";
 import { supabase } from "../lib/supabase";
 
 export default function Auth() {
@@ -22,6 +22,8 @@ export default function Auth() {
 
   async function signUpWithEmail() {
     setLoading(true);
+    console.log({ email, password });
+
     const { error } = await supabase.auth.signUp({
       email: email,
       password: password,
@@ -32,8 +34,11 @@ export default function Auth() {
   }
 
   return (
-    <View>
+    <View style={{ flex: 1, padding: 20 }}>
       <View style={[styles.verticallySpaced, styles.mt20]}>
+        <View style={{ marginVertical: 20 }}>
+          <Text style={{ fontSize: 25, textAlign: "center" }}>Welcome</Text>
+        </View>
         <Input
           label="Email"
           leftIcon={{ type: "font-awesome", name: "envelope" } as any}
@@ -57,9 +62,10 @@ export default function Auth() {
       <View style={[styles.verticallySpaced, styles.mt20]}>
         <Button
           title="Sign in"
-          disabled={loading}
           onPress={() => signInWithEmail()}
+          disabled={loading}
         />
+        {loading ? <ActivityIndicator /> : null}
       </View>
       <View style={styles.verticallySpaced}>
         <Button
